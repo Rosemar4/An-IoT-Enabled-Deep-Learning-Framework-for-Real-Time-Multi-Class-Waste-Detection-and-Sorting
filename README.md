@@ -20,6 +20,7 @@ Robust Communication: Uses reliable serial communication to bridge the Python-ba
 
 Intelligent Cooldown: Prevents hardware strain by implementing a cooldown period between sorting actions.
 
+
 🛠️ Tech Stack & Hardware
 
 Computer Vision: Python, OpenCV, Ultralytics YOLO
@@ -40,22 +41,23 @@ Jumper wires
 
 The physical structure for the bin and sorting mechanism
 
+
+
 🚀 Setup and Installation
 
 Follow these steps to get the Sortify system up and running on your own machine.
 
 1. Clone the Repository
-
-git clone [https://github.com/your-username/Sortify.git](https://github.com/your-username/Sortify.git)
+```
+git clone [https://github.com/your-username/Sortify.git](https://github.com/Rosemar4/Sortify.git)
 cd Sortify
-
-
-(Replace your-username with your actual GitHub username)
+```
 
 2. Set Up the Python Environment
 
 It is highly recommended to use a virtual environment.
 
+```
 # Create a virtual environment
 python -m venv venv
 
@@ -66,6 +68,7 @@ source venv/bin/activate
 
 # Install the required packages
 pip install ultralytics opencv-python pyserial
+```
 
 
 3. Configure the Arduino
@@ -78,6 +81,8 @@ Connect your Arduino, select the correct Board and Port from the Tools menu, and
 
 Note the port your Arduino is connected to (e.g., COM10 on Windows or /dev/tty/ACM0 on Linux).
 
+
+
 4. Final Configuration
 
 Open the sortify_main.py script.
@@ -88,6 +93,8 @@ ARDUINO_PORT = 'COM10'
 
 
 Make sure your custom-trained model file, best.pt, is in the same folder as the script.
+
+
 
 ▶️ How to Use
 
