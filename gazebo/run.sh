@@ -20,7 +20,10 @@ if [[ "$mode" != --check && -z "$DISPLAY" && -z "$WAYLAND_DISPLAY" ]]; then
 fi
 cmake -S . -B build
 cmake --build build -j1
-export SORTIFY_RUN=$(mktemp -d)
+SORTIFY_RUN=$(mktemp -d)
+export SORTIFY_RUN
+server=
+detector=
 export GAZEBO_PLUGIN_PATH="$PWD/build:${GAZEBO_PLUGIN_PATH:-}"
 export GAZEBO_MODEL_DATABASE_URI=""
 export GAZEBO_MASTER_URI="http://127.0.0.1:$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')"

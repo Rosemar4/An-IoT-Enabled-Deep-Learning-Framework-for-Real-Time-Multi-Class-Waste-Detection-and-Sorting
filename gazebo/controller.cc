@@ -15,7 +15,7 @@ class Sortify : public WorldPlugin {
   physics::ModelPtr load[4];
   const char *names[4] = {"bottle","can","nylon","organic"};
   std::string dir;
-  bool vision = false, check = false, done = false;
+  bool requested = false, vision = false, check = false, done = false;
   int cycle = 0, item = 0, route = -1, passed = 0;
   double next = 0, start = 0, release = -1;
   std::atomic<int> request{-1};
@@ -58,6 +58,7 @@ class Sortify : public WorldPlugin {
     }
     if (now < next) return;
     if (start < 0) {
+      requested = false;
       item = cycle%4;
       place(true);
       start = now;
@@ -67,7 +68,8 @@ class Sortify : public WorldPlugin {
       return;
     }
     if (release < 0) {
-      if (vision && next == start+.5) {
+      if (vision && !requested) {
+        requested=true;
         request.store(cycle);
         next = now + .1;
         return;
