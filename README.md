@@ -1,5 +1,11 @@
 # An IoT-Enabled Deep Learning Framework for Real-Time Multi-Class Waste Detection and Automated Sorting
 
+
+
+https://github.com/user-attachments/assets/4ef2fa3c-43f9-4b3f-b41e-8dd67b9d91b7
+
+
+
 **SORTIFY** · [Paper on OpenReview](https://openreview.net/forum?id=F8ncfZShEg) · [Citation](https://github.com/Rosemar4/IoT-Deep-Learning-Waste-Detection-and-Sorting#citation)
 
 I built SORTIFY to separate bottles, cans, nylon and organic waste. A camera captures each item, YOLOv8n identifies it, and an Arduino controls two servos that tilt the circular tray towards the right compartment.
