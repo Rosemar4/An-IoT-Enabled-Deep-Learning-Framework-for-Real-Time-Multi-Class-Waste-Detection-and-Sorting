@@ -1,3 +1,8 @@
+
+
+https://github.com/user-attachments/assets/9216534f-0afb-4a69-a102-2c685d7ef1f3
+
+
 # SORTIFY in Gazebo Classic
 
 This model approximates the photographed prototype. A 344 mm plywood disc sits above a translucent 640 × 540 mm tub. The cross dividers meet under a two-axis servo mount. Dimensions, pivot offsets, bin order, torque and friction are estimates. The model skips the Arduino radio link and drives the two ODE joint motors directly.
