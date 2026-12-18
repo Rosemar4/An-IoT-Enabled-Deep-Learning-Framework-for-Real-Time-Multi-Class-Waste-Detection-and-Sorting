@@ -24,6 +24,8 @@ The launcher installs missing Gazebo Classic 11 development packages via sudo, b
 | `bash gazebo/run.sh --strict` | Only a supported prediction can trigger the servos. Remove unrecognised samples without tipping. |
 | `bash gazebo/run.sh --check` | Headless four-drop Gazebo test. Exit successfully only if all four measured item centres are in the target bins after three simulated seconds each. |
 
+The terminal reports whether the object reached the commanded bin. PASS means it landed in the bin for its actual class. A scripted fallback can pass this landing check without a successful detection.
+
 Each item is placed above the tray. Gazebo handles contact, sliding and falling. Reusing a sample removes it from its previous bin. The terminal prints the selected servo and measured bin. Bin 0 means outside the accepted landing region. The payload collision shapes approximate rigid bodies, including the folded nylon. This is a mechanism demonstration, unsuitable for estimating real-world sorting accuracy or servo loads.
 
 | Bin | Colour | Sample | Servo | Direction in world coordinates |

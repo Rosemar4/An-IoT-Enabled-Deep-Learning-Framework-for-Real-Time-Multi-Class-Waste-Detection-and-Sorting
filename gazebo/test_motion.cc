@@ -26,5 +26,13 @@ int main() {
     assert(std::abs(q)<.0001);
   }
   assert(sortify::bin(0,0,.43)==-1);
+  assert(sortify::bin(NAN,.1,.1)==-1);
+  for (int item=0; item<4; ++item)
+    for (int command=0; command<4; ++command)
+      for (int actual=-1; actual<4; ++actual) {
+        const auto result=sortify::landing(item,command,actual);
+        assert(result.followed==(actual==command));
+        assert(result.sorted==(actual==item));
+      }
   std::cout<<"4 trajectories and neutral return passed (analytical only)\n";
 }
