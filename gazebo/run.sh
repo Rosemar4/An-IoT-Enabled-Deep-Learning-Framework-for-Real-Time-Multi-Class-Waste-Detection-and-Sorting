@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
 set -eo pipefail
-cd "$(dirname "$0")"
+script_dir=$(cd "$(dirname "$0")" && pwd)
 mode=${1:---demo}
 case "$mode" in
   --demo|--check|--yolo|--strict) ;;
   *) echo 'Usage: bash run.sh [--demo|--check|--yolo|--strict]'; exit 2;;
 esac
+# Resolve user input relative to the calling directory, before changing to gazebo/.
+if [[ "$mode" == --yolo || "$mode" == --strict ]] && [[ -n "${SORTIFY_MODEL:-}" ]]; then
+  if [[ "$SORTIFY_MODEL" != /* ]]; then export SORTIFY_MODEL="$PWD/$SORTIFY_MODEL"; fi
+  if [[ ! -f "$SORTIFY_MODEL" || ! -r "$SORTIFY_MODEL" ]]; then
+    echo "Cannot read ONNX model: $SORTIFY_MODEL" >&2
+    exit 1
+  fi
+fi
+cd "$script_dir"
 unset SORTIFY_CAMERA SORTIFY_CHECK STRICT
 if ! command -v gzserver >/dev/null || ! command -v cmake >/dev/null || ! command -v g++ >/dev/null || ! pkg-config --exists gazebo; then
   . /etc/os-release
