@@ -16,8 +16,11 @@ COCO = {39: 'bottle', **dict.fromkeys(range(46, 56), 'organic')}
 
 def weights():
     if os.getenv('SORTIFY_MODEL'):
-        labels = os.environ['SORTIFY_LABELS'].lower().split(',')
-        return os.environ['SORTIFY_MODEL'], {i: x.strip() for i,x in enumerate(labels)}
+        labels = [s.strip().lower() for s in os.getenv('SORTIFY_LABELS', '').split(',')]
+        if any(name not in ROUTES for name in labels):
+            raise ValueError('Set SORTIFY_LABELS in model order using bottle, can, nylon, '
+                             'organic or Organic Wastes')
+        return os.environ['SORTIFY_MODEL'], dict(enumerate(labels))
     model = Path('build/yolov8n.onnx')
     if not model.exists() or hashlib.sha256(model.read_bytes()).hexdigest() != SHA:
         print('Fetching YOLOv8n (12.8 MB)...')
@@ -32,11 +35,12 @@ def weights():
 def detect(session, image, labels):
     tensor = np.asarray(image.convert('RGB').resize((640,640)), dtype=np.float32)
     tensor = tensor.transpose(2,0,1)[None] / 255.
-    rows = session.run(None, {session.get_inputs()[0].name: tensor})[0][0]
-    if rows.shape[0] < rows.shape[1]:
-        rows = rows.T
-    if rows.shape[1] != (84 if labels is COCO else 4+len(labels)):
-        raise ValueError('Expected raw YOLOv8 detection output, no NMS')
+    raw = session.run(None, {session.get_inputs()[0].name: tensor})[0]
+    width = 84 if labels is COCO else 4 + len(labels)
+    if raw.ndim != 3 or raw.shape[0] != 1 or width not in raw.shape[1:]:
+        raise ValueError(f'Expected raw YOLOv8 output with {width} channels, got {raw.shape}')
+    rows = raw[0].T if raw.shape[1] == width else raw[0]
+    rows = rows[np.isfinite(rows).all(axis=1)]
     # Only one item on the tray. Ignore detections in the surrounding tub.
     rows = rows[(abs(rows[:,0]-320)<165) & (abs(rows[:,1]-320)<165)]
     if not len(rows):
