@@ -12,7 +12,7 @@ This model approximates the photographed prototype. A 344 mm plywood disc sits a
 From a new terminal with Git installed, run once:
 
 ```bash
-git clone --depth 1 -b gazebo-sorter https://github.com/Rosemar4/SORTIFY.git SORTIFY-sim && cd SORTIFY-sim && bash gazebo/run.sh --yolo
+git clone --depth 1 -b main https://github.com/Rosemar4/An-IoT-Enabled-Deep-Learning-Framework-for-Real-Time-Multi-Class-Waste-Detection-and-Sorting.git SORTIFY-sim && cd SORTIFY-sim && bash gazebo/run.sh --yolo
 ```
 
 The launcher installs missing Gazebo Classic 11 development packages via sudo, builds with one compiler job and creates an isolated Python environment for CPU inference. Allow internet access and disk space for the first run. The model alone is 12.8 MB. System packages can be much larger. No ROS workspace or real webcam is required. Close Gazebo to stop. Run subsequent commands from the cloned repository root.
