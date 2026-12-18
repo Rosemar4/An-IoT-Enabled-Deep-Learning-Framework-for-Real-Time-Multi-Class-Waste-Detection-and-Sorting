@@ -36,10 +36,16 @@ cleanup(){
 trap cleanup EXIT
 trap 'exit 130' INT TERM
 if [[ "$mode" == --yolo || "$mode" == --strict ]]; then
-  if [[ ! -x build/env/bin/python ]]; then
-    python3 -m venv build/env || { sudo apt-get install -y python3-venv; python3 -m venv build/env; }
-  fi
   py=build/env/bin/python
+  if [[ ! -x "$py" ]] || ! "$py" -m pip --version >/dev/null 2>&1; then
+    if ! python3 -c 'import ensurepip' 2>/dev/null; then
+      echo 'Refreshing Ubuntu package lists for Python venv...'
+      sudo apt-get -o Acquire::Retries=3 update
+      sudo apt-get install -y python3-venv
+    fi
+    python3 -m venv build/env
+    "$py" -m pip --version
+  fi
   "$py" -c 'import PIL, numpy, onnxruntime' 2>/dev/null ||
     "$py" -m pip install 'numpy<2' 'onnxruntime==1.20.1' 'pillow>=10'
   export SORTIFY_CAMERA=1
