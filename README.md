@@ -33,7 +33,7 @@ I trained YOLOv8n for 100 epochs at 640 × 640. These scores measure waste detec
 | 84 | 89.91% | **78.40%** | 91.71% | 86.23% |
 | 100 (final) | 88.79% | 78.32% | 91.58% | 84.20% |
 
-Bold values mark the highest score for each mAP metric across all 100 epochs.
+Bold values mark the highest score for each mAP metric across all 100 epochs. Run `python3 tools/check_results.py` from the repository root to verify both peak rows and the final epoch against the training log.
 
 [Training log](train_results_new/kaggle/working/runs/detect/train/results.csv) · [Training curves](train_results_new/kaggle/working/runs/detect/train/results.png) · [Precision–recall curve](train_results_new/kaggle/working/runs/detect/train/BoxPR_curve.png) · [Confusion matrix](train_results_new/kaggle/working/runs/detect/train/confusion_matrix_normalized.png)
 
