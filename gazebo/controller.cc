@@ -90,6 +90,7 @@ class Sortify : public WorldPlugin {
         } else {
           request.store(-1);
           std::cout << "Camera timeout | check rendering and detector" << std::endl;
+          if (!std::getenv("STRICT")) std::cout << "Using scripted fallback" << std::endl;
           if (std::getenv("STRICT")) {
             place(false); ++cycle; start=-1; next=now+.6; return;
           }
@@ -102,9 +103,11 @@ class Sortify : public WorldPlugin {
     }
     auto p=load[item]->WorldPose().Pos();
     int actual=sortify::bin(p.X(),p.Y(),p.Z());
-    if (actual==route) ++passed;
+    const auto outcome = sortify::landing(item, route, actual);
+    if (outcome.sorted) ++passed;
     std::cout << "Landed in bin " << actual+1 << " at " << p
-              << (actual==route ? " PASS" : " MISS") << std::endl;
+              << " | commanded bin " << route+1 << (outcome.followed ? " reached" : " missed")
+              << " | expected bin " << item+1 << (outcome.sorted ? " PASS" : " MISS") << std::endl;
     ++cycle;
     if (check && cycle==4) {
       done=true;
