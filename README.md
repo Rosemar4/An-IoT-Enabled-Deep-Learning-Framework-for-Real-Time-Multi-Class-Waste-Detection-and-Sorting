@@ -8,6 +8,20 @@ I built SORTIFY to separate bottles, cans, nylon and organic waste. A camera cap
 
 [Python code](python%20sortify_main.py) · [Arduino sketch](C%2B%2B%20sortify_main.ino) · [Training results](train_results_new/kaggle/working/runs/detect/train/)
 
+## YOLOv8n validation results
+
+I trained YOLOv8n for 100 epochs at 640 × 640. These scores measure waste detection on the validation set. Physical sorting success is a separate measurement.
+
+| Epoch | mAP@50 | mAP@50–95 | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: |
+| 81 | **90.13%** | 77.47% | 93.34% | 82.85% |
+| 84 | 89.91% | **78.40%** | 91.71% | 86.23% |
+| 100 (final) | 88.79% | 78.32% | 91.58% | 84.20% |
+
+Bold values mark the highest score for each mAP metric across all 100 epochs.
+
+[Training log](train_results_new/kaggle/working/runs/detect/train/results.csv) · [Training curves](train_results_new/kaggle/working/runs/detect/train/results.png) · [Precision–recall curve](train_results_new/kaggle/working/runs/detect/train/BoxPR_curve.png) · [Confusion matrix](train_results_new/kaggle/working/runs/detect/train/confusion_matrix_normalized.png)
+
 ## Gazebo simulation
 
 I recreated the same tray and four compartments in Gazebo. One servo tips the tray towards bins 1 and 3. The other handles bins 2 and 4. Gravity carries the item into the bin, then the tray returns to level.
