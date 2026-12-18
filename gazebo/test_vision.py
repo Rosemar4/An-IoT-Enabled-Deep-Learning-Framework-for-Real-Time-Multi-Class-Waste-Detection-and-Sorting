@@ -2,7 +2,8 @@
 import numpy as np
 from PIL import Image
 from types import SimpleNamespace
-from vision import detect, COCO
+from unittest.mock import patch
+from vision import detect, COCO, weights
 
 
 class Output:
@@ -25,4 +26,10 @@ for cls, conf, expected in [(39,.8,0),(47,.7,3),(0,.9,-1),(39,.1,-1)]:
     assert detect(Output(80,cls,conf), im, COCO)==expected
 for i in range(4):
     assert detect(Output(4,i,.8), im, dict(enumerate(['bottle','can','nylon','organic'])))==i
+# Use the class names documented in dataset/README.md.
+with patch.dict('os.environ', {'SORTIFY_MODEL': 'sample.onnx',
+                               'SORTIFY_LABELS': 'Bottle, Can, Nylon, Organic Wastes'}):
+    _, labels = weights()
+    assert detect(Output(4, 3, .8), im, labels) == 3
+    assert detect(Output(4, 3, .1), im, labels) == -1
 print('Synthetic YOLO output tests passed')
