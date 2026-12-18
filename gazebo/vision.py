@@ -10,7 +10,7 @@ from PIL import Image
 
 URL = 'https://huggingface.co/webml/yolov8n/resolve/main/onnx/yolov8n.onnx'
 SHA = '190ba5f1e61411a001683e349d6b2cdb0804c0dc67a5e34cd8ff6fd00ee54b4d'
-ROUTES = {'bottle': 0, 'can': 1, 'nylon': 2, 'organic': 3}
+ROUTES = {'bottle': 0, 'can': 1, 'nylon': 2, 'organic': 3, 'organic wastes': 3}
 COCO = {39: 'bottle', **dict.fromkeys(range(46, 56), 'organic')}
 
 
