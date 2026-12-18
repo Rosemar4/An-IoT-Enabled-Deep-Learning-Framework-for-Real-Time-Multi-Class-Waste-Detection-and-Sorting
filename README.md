@@ -25,3 +25,6 @@ bash gazebo/run.sh
 ```
 
 [Camera mode and setup](gazebo/README.md) · [Original three-class dataset](https://drive.google.com/drive/folders/1KAMCklkbJRYuBIlKmLi7ELV77DJ30og-?usp=sharing)
+
+This is the live demo session
+<img width="1414" height="2000" alt="Project finaL" src="https://github.com/user-attachments/assets/93b979e2-e1e7-40c4-8eee-95609d058b42" />
